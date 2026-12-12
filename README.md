@@ -136,6 +136,25 @@ The most-used width is **5.9 mil**. On the outer layers, L1 runs mostly horizont
 
 The board was opened read-only in PADS Professional through its automation interface. Traces, vias, pads, plane outlines and part outlines were exported, then drawn and measured with Python and matplotlib. Nothing was changed or saved in the board. The screenshots in this README come straight from PADS Professional; any silkscreen text that names the client's product was blacked out.
 
+## Applications
+
+- Reference for routing a compact handheld audio product
+- Example of BGA fan-out on a 6-layer stack
+- Mixed-signal layout: audio, RF (FM) and digital on one small board
+
+## FAQ
+
+<details><summary><b>Why 6 layers?</b></summary>
+
+An 81-ball BGA, SD, LCD and audio in 109 x 60 mm need inner layers for escape routing and clean audio grounds.
+
+</details>
+
+## Related searches
+
+If you were looking for any of these, you are in the right place: **MP3 player PCB layout** · **FM radio PCB** · **6 layer PCB example** · **BGA fanout PADS** · **portable media player PCB** · **handheld audio PCB design**.
+
+
 ## More layouts
 
 <table>
