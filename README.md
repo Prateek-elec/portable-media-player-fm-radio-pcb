@@ -14,8 +14,8 @@
 
 ---
 
-<img src="docs/layout_all.png" alt="All copper layers" width="100%"/>
-<sub>All copper layers. Each layer has its own colour (L1 red, bottom blue), pads are gold, vias grey and part outlines white.</sub>
+<img src="docs/screenshots/all.png" alt="PADS Professional screenshot, all layers" width="100%"/>
+<sub>Screenshot from PADS Professional with all layers shown.</sub>
 
 ## Highlights
 
@@ -23,7 +23,17 @@
 - A fine-pitch BGA in the middle of the board, escaped through the inner layers.
 - 5.5 m of traces in 4,209 segments, from 5.9 mil at fine-pitch pins up to 19.7 mil for power.
 
-> **About this repo.** This is a layout portfolio piece. The circuit belongs to its owner, so the repo shows **the layout only**: images drawn from the board geometry and the numbers behind them. No schematic, netlist, part numbers or project files are included. The other boards are collected in [pads-professional-pcb-layouts](https://github.com/Prateek-elec/pads-professional-pcb-layouts).
+> **About this repo.** This is a layout portfolio piece. The circuit belongs to its owner, so the repo shows **the layout only**: screenshots from PADS, images drawn from the board geometry, and the numbers behind them. No schematic, netlist, part numbers or project files are included. The other boards are collected in [pads-professional-pcb-layouts](https://github.com/Prateek-elec/pads-professional-pcb-layouts).
+
+## Screenshots from PADS Professional
+
+These are screenshots of the finished layout, taken in PADS Professional. The image at the top shows all layers together.
+
+<table>
+<tr><td align="center" width="50%"><img src="docs/screenshots/L1.png" alt="Top layer"/><br/><sub>Top layer</sub></td><td align="center" width="50%"><img src="docs/screenshots/L2.png" alt="Layer 2"/><br/><sub>Layer 2</sub></td></tr>
+<tr><td align="center" width="50%"><img src="docs/screenshots/L3.png" alt="Layer 3"/><br/><sub>Layer 3</sub></td><td align="center" width="50%"><img src="docs/screenshots/L4.png" alt="Layer 4"/><br/><sub>Layer 4</sub></td></tr>
+<tr><td align="center" width="50%"><img src="docs/screenshots/L6.png" alt="Layer 6 (bottom)"/><br/><sub>Layer 6 (bottom)</sub></td></tr>
+</table>
 
 ## At a glance
 
@@ -86,7 +96,7 @@ The most-used width is **5.9 mil**. On the outer layers, L1 runs mostly horizont
 
 155 parts on the top side and 129 on the bottom, 4.33 parts per cm².
 
-## Every layer
+## Every layer (rendered from exported data)
 
 <table>
 <tr>
@@ -105,7 +115,7 @@ The most-used width is **5.9 mil**. On the outer layers, L1 runs mostly horizont
 
 ## How the images were made
 
-The board was opened read-only in PADS Professional through its automation interface. Traces, vias, pads, plane outlines and part outlines were exported, then drawn and measured with Python and matplotlib. Nothing was changed or saved in the board.
+The board was opened read-only in PADS Professional through its automation interface. Traces, vias, pads, plane outlines and part outlines were exported, then drawn and measured with Python and matplotlib. Nothing was changed or saved in the board. The screenshots in this README come straight from PADS Professional; any silkscreen text that names the client's product was blacked out.
 
 ## More layouts
 
