@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="docs/banner.png" alt="PADS layout T100" width="100%"/>
+<img src="docs/banner.png" alt="Portable Media Player" width="100%"/>
 
-**T100: a 6-layer, 109 × 60 mm PCB layout with 284 parts and 212 nets, placed and routed in Siemens PADS Professional.**
+**Portable media player with FM radio, SD card, LCD and headphone output. A 6-layer, 109 × 60 mm PCB layout with 284 parts and 212 nets, placed and routed in Siemens PADS Professional.**
 
 ![layers](https://img.shields.io/badge/layers-6-a855f7?style=for-the-badge)
 ![parts](https://img.shields.io/badge/parts-284-3b82f6?style=for-the-badge)
