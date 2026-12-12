@@ -1,0 +1,128 @@
+<div align="center">
+
+<img src="docs/banner.png" alt="PADS layout T100" width="100%"/>
+
+**T100: a 6-layer, 109 × 60 mm PCB layout with 284 parts and 212 nets, placed and routed in Siemens PADS Professional.**
+
+![layers](https://img.shields.io/badge/layers-6-a855f7?style=for-the-badge)
+![parts](https://img.shields.io/badge/parts-284-3b82f6?style=for-the-badge)
+![nets routed](https://img.shields.io/badge/nets%20routed-212%2F212-22c55e?style=for-the-badge)
+![vias](https://img.shields.io/badge/vias-623-f97316?style=for-the-badge)
+![PADS](https://img.shields.io/badge/PADS-Professional-0F4C81?style=for-the-badge)
+
+</div>
+
+---
+
+<img src="docs/layout_all.png" alt="All copper layers" width="100%"/>
+<sub>All copper layers. Each layer has its own colour (L1 red, bottom blue), pads are gold, vias grey and part outlines white.</sub>
+
+## Highlights
+
+- Six layers with parts on **both sides**: 155 on top and 129 underneath.
+- A fine-pitch BGA in the middle of the board, escaped through the inner layers.
+- 5.5 m of traces in 4,209 segments, from 5.9 mil at fine-pitch pins up to 19.7 mil for power.
+
+> **About this repo.** This is a layout portfolio piece. The circuit belongs to its owner, so the repo shows **the layout only**: images drawn from the board geometry and the numbers behind them. No schematic, netlist, part numbers or project files are included. The other boards are collected in [pads-professional-pcb-layouts](https://github.com/Prateek-elec/pads-professional-pcb-layouts).
+
+## At a glance
+
+| | |
+|---|---|
+| Layers | 6 |
+| Size | 109 × 60 mm |
+| Area | 65.5 cm² |
+| Parts | 284 (155 top, 129 bottom) |
+| Pins | 934 SMD, 11 through-hole |
+| Nets | 212 (212 fully routed) |
+| Trace length | 5.48 m in 4,209 segments |
+| Vias | 623 |
+| Density | 4.33 parts/cm², 14.42 pins/cm², 9.51 vias/cm² |
+
+## Layer stackup
+
+| Layer | Role | Traces | Main direction | Widths | Copper areas |
+|---|---|---|---|---|---|
+| L1 (top) | Signal | 1.63 m, 1,666 segments | horizontal (44% H / 24% V / 32% 45°) | 5.9–19.7 mil | – |
+| L2 (inner) | Signal | 0.04 m, 78 segments | 45° (31% H / 28% V / 41% 45°) | 5.9–15.7 mil | 1 ground plane |
+| L3 (inner) | Signal | 1.31 m, 814 segments | 45° (31% H / 27% V / 42% 45°) | 5.9–15.7 mil | – |
+| L4 (inner) | Signal | 0.83 m, 483 segments | 45° (35% H / 28% V / 37% 45°) | 5.9–15.7 mil | 1 ground plane |
+| L5 (inner) | Plane | – | – | – | 1 power plane |
+| L6 (bottom) | Signal | 1.67 m, 1,168 segments | 45° (36% H / 23% V / 40% 45°) | 5.9–19.7 mil | – |
+
+## Routing analysis
+
+<img src="docs/charts.png" alt="Trace width and per-layer direction charts" width="100%"/>
+
+| Width class | Share of trace length |
+|---|---|
+| Fine (under 8 mil), for fine-pitch pins and escapes | 73% |
+| Signal (8–20 mil) | 27% |
+| Power (20 mil and up) | 0% |
+
+The most-used width is **5.9 mil**. On the outer layers, L1 runs mostly horizontal and L6 mostly 45°. Of the 2,825 trace corners, **84% are 45° bends**, 400 are 90° and 47 are sharper than 90°.
+
+## Vias
+
+| | |
+|---|---|
+| Total | 623 |
+| Padstacks | `BGA_0.5-1-2` × 365, `BGA_0.8` × 221, `BGA_0.5-1-3` × 34, `VIA_0.40_0.20` × 3 |
+| Spans | L1–L6 × 229, L1–L3 × 150, L3–L4 × 74, L1–L4 × 63, L4–L6 × 55, L1–L2 × 36, L3–L6 × 15, L2–L6 × 1 |
+| Density | 9.51 per cm² |
+
+## Design rules
+
+| Rule | Value |
+|---|---|
+| Minimum trace width | 5.9 mil |
+| Typical trace width (net class) | 5.9 mil |
+| Maximum trace width | 78.7 mil |
+| Board keep-outs | 4 |
+
+## Placement
+
+<img src="docs/placement.png" alt="Placement by side" width="100%"/>
+
+155 parts on the top side and 129 on the bottom, 4.33 parts per cm².
+
+## Every layer
+
+<table>
+<tr>
+<td width="50%"><img src="docs/layer_L1.png" alt="Layer L1"/><br/><sub><b>L1</b> (top)</sub></td>
+<td width="50%"><img src="docs/layer_L2.png" alt="Layer L2"/><br/><sub><b>L2</b> (inner)</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/layer_L3.png" alt="Layer L3"/><br/><sub><b>L3</b> (inner)</sub></td>
+<td width="50%"><img src="docs/layer_L4.png" alt="Layer L4"/><br/><sub><b>L4</b> (inner)</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/layer_L5.png" alt="Layer L5"/><br/><sub><b>L5</b> (inner)</sub></td>
+<td width="50%"><img src="docs/layer_L6.png" alt="Layer L6"/><br/><sub><b>L6</b> (bottom)</sub></td>
+</tr>
+</table>
+
+## How the images were made
+
+The board was opened read-only in PADS Professional through its automation interface. Traces, vias, pads, plane outlines and part outlines were exported, then drawn and measured with Python and matplotlib. Nothing was changed or saved in the board.
+
+## More layouts
+
+<table>
+<tr>
+<td width="33%" align="center"><a href="https://github.com/Prateek-elec/pads-professional-pcb-layouts"><img src="https://raw.githubusercontent.com/Prateek-elec/pads-professional-pcb-layouts/main/docs/banner.png" alt="All PADS layouts"/></a><br/><sub><b><a href="https://github.com/Prateek-elec/pads-professional-pcb-layouts">All 17 PADS layouts</a></b></sub></td>
+<td width="33%" align="center"><a href="https://github.com/Prateek-elec/fpga-ddr2-sodimm-board"><img src="https://raw.githubusercontent.com/Prateek-elec/fpga-ddr2-sodimm-board/main/docs/banner.png" alt="FPGA + dual DDR2 board"/></a><br/><sub><b><a href="https://github.com/Prateek-elec/fpga-ddr2-sodimm-board">14-layer FPGA + DDR2 board</a></b></sub></td>
+<td width="33%" align="center"><a href="https://github.com/Prateek-elec/pcbly-toolkit"><img src="https://raw.githubusercontent.com/Prateek-elec/pcbly-toolkit/main/docs/banner.png" alt="PCBly PCB calculator"/></a><br/><sub><b><a href="https://github.com/Prateek-elec/pcbly-toolkit">PCBly PCB calculator</a></b></sub></td>
+</tr>
+</table>
+
+---
+
+<div align="center">
+
+**If this layout helped you, drop a ⭐.**
+
+[![Follow](https://img.shields.io/badge/follow-@Prateek--elec-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Prateek-elec)
+
+</div>
